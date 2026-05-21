@@ -2,7 +2,7 @@
 //  PASO 1: Pegá acá la URL de tu Google Apps Script una vez que
 //          lo hayas desplegado (ver archivo google-apps-script.gs)
 // ─────────────────────────────────────────────────────────────────
-const APPS_SCRIPT_URL = 'PEGAR_URL_APPS_SCRIPT_AQUI';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxREk7D887CH7sOOuibPgoHI0AXQW_xI_0CkXE1i9N9BvYYZ0DFE6aR3Q4dtFEmQE8m/exec';
 
 const GOOGLE_REVIEW_URL = 'https://g.page/r/CXXGo76uSB3uEBM/review';
 
