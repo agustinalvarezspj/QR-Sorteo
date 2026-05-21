@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Sorteo – Mar Azul Suites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #eaf4fb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 44px 36px;
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 8px 32px rgba(27,79,114,0.13);
+    }
+
+    .hotel-type {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #2874a6;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 28px;
+      color: #1b4f72;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #5d6d7e;
+      margin-bottom: 32px;
+    }
+
+    #qrcode {
+      display: inline-block;
+      padding: 12px;
+      background: #fff;
+      border: 2px solid #d4e6f1;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    #qrcode canvas,
+    #qrcode img {
+      display: block;
+    }
+
+    .url-text {
+      font-size: 12px;
+      color: #2874a6;
+      word-break: break-all;
+      margin-bottom: 28px;
+      background: #eaf4fb;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 32px;
+      background: linear-gradient(135deg, #1b4f72, #2874a6);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.9; }
+
+    .note {
+      font-size: 12px;
+      color: #5d6d7e;
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="hotel-type">Apart Boutique</p>
+    <h1>Mar Azul Suites</h1>
+    <p class="subtitle">QR del Sorteo Reseña Google</p>
+
+    <div id="qrcode"></div>
+    <p class="url-text" id="urlDisplay"></p>
+
+    <button class="btn" onclick="descargar()">Descargar QR (PNG)</button>
+    <p class="note">Imprimí este QR y ubicalo en la recepción, en las habitaciones<br>o en cualquier lugar visible del hotel.</p>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+          integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSl6G4F/de8uSMnVKI24Wl8C0Vn3f3omoVF0A=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    // URL de la página del sorteo (GitHub Pages)
+    const URL_SORTEO = 'https://agustinalvarezspj.github.io/qr-sorteo/';
+
+    document.getElementById('urlDisplay').textContent = URL_SORTEO;
+
+    const qr = new QRCode(document.getElementById('qrcode'), {
+      text:         URL_SORTEO,
+      width:        220,
+      height:       220,
+      colorDark:    '#1b4f72',
+      colorLight:   '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    function descargar() {
+      const canvas = document.querySelector('#qrcode canvas');
+      if (!canvas) {
+        alert('Esperá un segundo y volvé a intentar.');
+        return;
+      }
+
+      // Crear canvas con margen blanco y texto del hotel
+      const margin  = 24;
+      const logoH   = 40;
+      const out     = document.createElement('canvas');
+      out.width     = canvas.width  + margin * 2;
+      out.height    = canvas.height + margin * 2 + logoH;
+
+      const ctx = out.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(canvas, margin, margin);
+
+      ctx.fillStyle = '#1b4f72';
+      ctx.font      = 'bold 15px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Mar Azul Suites – Sorteo Reseña Google', out.width / 2, canvas.height + margin + 26);
+
+      const link      = document.createElement('a');
+      link.download   = 'qr-sorteo-mar-azul-suites.png';
+      link.href       = out.toDataURL('image/png');
+      link.click();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorteo Reseña Google – Mar Azul Suites</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="container">
+
+    <header class="hero">
+      <p class="hotel-type">Apart Boutique</p>
+      <h1 class="hotel-name">Mar Azul Suites</h1>
+      <p class="tagline">Sorteo Reseña Google</p>
+    </header>
+
+    <main>
+
+      <section class="card prize-card">
+        <p class="prize-label">Premio mensual</p>
+        <p class="prize-text">Una noche con desayuno para dos personas en temporada baja</p>
+        <p class="prize-sub">Sorteamos entre todas las reseñas con fotos del mes</p>
+      </section>
+
+      <section class="card terms-card">
+        <h2>Bases y Condiciones</h2>
+
+        <div class="block">
+          <h3>Organizador</h3>
+          <p>Mar Azul Suites Apart Boutique, con domicilio en Calle 36 N°244, Mar Azul, Pcia. de Bs. As.</p>
+        </div>
+
+        <div class="block">
+          <h3>¿Cómo participar?</h3>
+          <ul>
+            <li>Haber sido huésped del hotel durante el mismo mes en que se realiza la reseña.</li>
+            <li>Publicar una reseña en el perfil oficial de Google del hotel durante ese mes.</li>
+            <li>La reseña debe incluir al menos una fotografía de la estadía.</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h3>Premio</h3>
+          <p>Una (1) noche de alojamiento con desayuno incluido para dos (2) personas en temporada baja, sujeta a disponibilidad al momento de hacer efectiva la estadía.</p>
+          <p><strong>Válido hasta el 30 de noviembre de 2026.</strong> Quedan excluidos expresamente: Semana Santa, vacaciones de invierno y feriados nacionales y/o provinciales.</p>
+          <p>El premio no es transferible, no tiene valor en efectivo y no puede canjearse por otros servicios.</p>
+        </div>
+
+        <div class="block">
+          <h3>Sorteo</h3>
+          <ul>
+            <li>Se realiza el primer día hábil de cada mes.</li>
+            <li>Participan todas las reseñas válidas publicadas durante el mes calendario.</li>
+            <li>El ganador es seleccionado de forma aleatoria.</li>
+            <li>El resultado se comunica por redes sociales oficiales del hotel y/o contacto directo con el ganador.</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h3>Contacto con el ganador</h3>
+          <p>El ganador será contactado a través de su perfil de Google o por el medio que el hotel tenga disponible. Tendrá <strong>72 horas hábiles</strong> para responder y acreditar su estadía. Si no responde en ese plazo, se realizará un nuevo sorteo.</p>
+        </div>
+
+        <div class="block">
+          <h3>Condiciones generales</h3>
+          <ul>
+            <li>El hotel verificará que el participante haya sido efectivamente huésped durante el mes correspondiente.</li>
+            <li>Reseñas falsas, compradas o que no correspondan a una estadía real quedarán automáticamente descalificadas.</li>
+            <li>La participación implica la aceptación total de estas bases y condiciones.</li>
+            <li>El hotel podrá utilizar el nombre del ganador y su reseña con fines promocionales, respetando la normativa vigente en materia de protección de datos personales.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card form-card">
+        <h2>Registrá tu aceptación</h2>
+        <p class="form-subtitle">Completá tus datos, aceptá las bases y te llevamos directo a dejar tu reseña en Google.</p>
+
+        <form id="acceptanceForm" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre completo <span class="req">*</span></label>
+            <input type="text" id="nombre" name="nombre" required placeholder="Ej: María García" autocomplete="name">
+            <span class="err" id="nombreErr">Por favor ingresá tu nombre completo.</span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" required placeholder="Ej: maria@email.com" autocomplete="email">
+            <span class="err" id="emailErr">Por favor ingresá un email válido.</span>
+          </div>
+
+          <div class="checkbox-wrap">
+            <label class="chk-label">
+              <input type="checkbox" id="acepto" name="acepto" required>
+              <span class="chk-text">He leído y acepto las bases y condiciones del sorteo</span>
+            </label>
+            <span class="err" id="aceptoErr">Debés aceptar las bases y condiciones para continuar.</span>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-primary">
+            <span id="btnText">Aceptar y dejar mi reseña en Google</span>
+            <span id="btnLoading" hidden>Registrando…</span>
+          </button>
+        </form>
+      </section>
+
+      <footer>
+        <p>Mar Azul Suites Apart Boutique &middot; Calle 36 N°244, Mar Azul, Bs. As.</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <div id="successOverlay" hidden>
+    <div class="success-box">
+      <div class="success-icon">&#10003;</div>
+      <h2>¡Aceptación registrada!</h2>
+      <p>Gracias, <span id="successNombre"></span>. Tu aceptación quedó guardada.</p>
+      <p>En un momento te llevamos a Google para que dejes tu reseña.</p>
+      <p class="countdown-msg">Redirigiendo en <span id="countdown">3</span>…</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --navy:   #1b4f72;
+  --blue:   #2874a6;
+  --blue-light: #d4e6f1;
+  --gold:   #c9952a;
+  --bg:     #eaf4fb;
+  --white:  #ffffff;
+  --muted:  #5d6d7e;
+  --text:   #1c2833;
+  --red:    #c0392b;
+  --green:  #1e8449;
+  --radius: 16px;
+  --shadow: 0 4px 20px rgba(27,79,114,0.10);
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(160deg, #0d2d4e 0%, #1b4f72 50%, #2874a6 100%);
+  color: var(--white);
+  padding: 52px 24px 60px;
+  text-align: center;
+}
+
+.hotel-type {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 10px;
+}
+
+.hotel-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+
+.tagline {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  padding: 6px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  margin: 20px 16px;
+  box-shadow: var(--shadow);
+}
+
+/* ── PRIZE ── */
+.prize-card {
+  border-top: 4px solid var(--gold);
+  text-align: center;
+}
+
+.prize-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.prize-text {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+.prize-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ── TERMS ── */
+.terms-card h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  color: var(--navy);
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--blue-light);
+}
+
+.block {
+  margin-bottom: 22px;
+}
+
+.block:last-child {
+  margin-bottom: 0;
+}
+
+.block h3 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.block p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.block p:last-child {
+  margin-bottom: 0;
+}
+
+.block ul {
+  list-style: none;
+  padding: 0;
+}
+
+.block ul li {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  padding-left: 16px;
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.block ul li::before {
+  content: '·';
+  position: absolute;
+  left: 2px;
+  color: var(--blue);
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: bold;
+}
+
+/* ── FORM ── */
+.form-card h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.form-subtitle {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 26px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.req {
+  color: var(--red);
+}
+
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #cdd8e3;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background: #f8fbfd;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(40,116,166,0.14);
+  background: var(--white);
+}
+
+.field input.invalid {
+  border-color: var(--red);
+  background: #fff8f8;
+}
+
+.err {
+  display: none;
+  font-size: 12px;
+  color: var(--red);
+  margin-top: 5px;
+}
+
+.err.show {
+  display: block;
+}
+
+/* ── CHECKBOX ── */
+.checkbox-wrap {
+  margin-bottom: 26px;
+}
+
+.chk-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.chk-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: var(--blue);
+}
+
+.chk-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+/* ── BUTTON ── */
+.btn-primary {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 16px 24px 44px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── SUCCESS OVERLAY ── */
+#successOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(13,45,78,0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 24px;
+}
+
+#successOverlay[hidden] {
+  display: none;
+}
+
+.success-box {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 44px 32px;
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+}
+
+.success-icon {
+  width: 68px;
+  height: 68px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: var(--white);
+  margin: 0 auto 22px;
+}
+
+.success-box h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.success-box p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 6px;
+}
+
+.countdown-msg {
+  font-weight: 600;
+  color: var(--blue) !important;
+  margin-top: 14px !important;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .hotel-name { font-size: 32px; }
+  .card { margin: 16px 10px; padding: 22px 18px; }
+}
